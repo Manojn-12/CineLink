@@ -1,16 +1,16 @@
-# 🎬 CineLink — Cinema Booking with 10-Level MLM Referral System
+# CineLink — Cinema Booking with 10-Level MLM Referral System
 
 ## Overview
 CineLink is an Android application built with **Kotlin + Jetpack Compose** that enables cinema ticket booking with an integrated **10-level MLM referral reward system**. The app connects to **Firebase Firestore** and **Firebase Cloud Functions** for secure server-side operations.
 
 ## Key Features
-- 🎫 Cinema ticket booking with seat selection
-- 💰 10-level MLM referral rewards
-- 🔐 Role-based access (User, Theatre Owner, Admin)
-- 💳 Razorpay payment integration
-- 📊 Referral tree visualization
-- 🏦 In-app wallet system
-- 🛡️ Anti-fraud mechanisms
+- Cinema ticket booking with seat selection
+- 10-level MLM referral rewards
+- Role-based access (User, Theatre Owner, Admin)
+- Razorpay payment integration
+- Referral tree visualization
+- In-app wallet system
+- Anti-fraud mechanisms
 
 ## Tech Stack
 - **Frontend**: Kotlin, Jetpack Compose, Hilt, Coroutines, Flow
