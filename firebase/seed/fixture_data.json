@@ -1,0 +1,235 @@
+{
+  "users": [
+    {
+      "uid": "admin-001",
+      "name": "CineLink Admin",
+      "phone": "+911234567890",
+      "email": "admin@cinelink.com",
+      "role": "admin",
+      "deviceHash": "hash-admin",
+      "isActive": true,
+      "isVerified": true
+    },
+    {
+      "uid": "owner-pvr-01",
+      "name": "PVR Owner",
+      "phone": "+919876541111",
+      "email": "owner.pvr@cinelink.com",
+      "role": "owner",
+      "deviceHash": "hash-owner-pvr",
+      "isActive": true,
+      "isVerified": true
+    },
+    {
+      "uid": "owner-inox-01",
+      "name": "INOX Owner",
+      "phone": "+919876542222",
+      "email": "owner.inox@cinelink.com",
+      "role": "owner",
+      "deviceHash": "hash-owner-inox",
+      "isActive": true,
+      "isVerified": true
+    },
+    {
+      "uid": "user-rahul",
+      "name": "Rahul Kumar",
+      "phone": "+919820000001",
+      "role": "user",
+      "deviceHash": "hash-rahul",
+      "isActive": true,
+      "isVerified": true,
+      "referredBy": "user-sneha"
+    },
+    {
+      "uid": "user-sneha",
+      "name": "Sneha Patel",
+      "phone": "+919820000002",
+      "role": "user",
+      "deviceHash": "hash-sneha",
+      "isActive": true,
+      "isVerified": true,
+      "referredBy": null
+    },
+    {
+      "uid": "user-arjun",
+      "name": "Arjun Mehta",
+      "phone": "+919820000003",
+      "role": "user",
+      "deviceHash": "hash-arjun",
+      "isActive": true,
+      "isVerified": true
+    }
+  ],
+
+  "wallets": [
+    { "walletId": "admin-001", "userId": "admin-001", "balance": 0 },
+    { "walletId": "owner-pvr-01", "userId": "owner-pvr-01", "balance": 0 },
+    { "walletId": "owner-inox-01", "userId": "owner-inox-01", "balance": 0 },
+    { "walletId": "user-rahul", "userId": "user-rahul", "balance": 150 },
+    { "walletId": "user-sneha", "userId": "user-sneha", "balance": 300 },
+    { "walletId": "user-arjun", "userId": "user-arjun", "balance": 0 },
+    { "walletId": "COMPANY_RESERVE", "userId": "COMPANY_RESERVE", "balance": 0 }
+  ],
+
+  "theatres": [
+    {
+      "theatreId": "pvr-forum-mall",
+      "name": "PVR Forum Mall",
+      "ownerUid": "owner-pvr-01",
+      "address": {
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560095"
+      },
+      "approved": true,
+      "isActive": true,
+      "screens": [
+        {
+          "screenId": "pvr-screen-1",
+          "name": "PVR Gold Screen",
+          "totalSeats": 50,
+          "seatLayout": { "rows": 5, "columns": 10 }
+        },
+        {
+          "screenId": "pvr-screen-2",
+          "name": "PVR IMAX",
+          "totalSeats": 60,
+          "seatLayout": { "rows": 6, "columns": 10 }
+        }
+      ]
+    },
+    {
+      "theatreId": "inox-gvk-mall",
+      "name": "INOX GVK Mall",
+      "ownerUid": "owner-inox-01",
+      "address": {
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "pincode": "500081"
+      },
+      "approved": true,
+      "isActive": true,
+      "screens": [
+        {
+          "screenId": "inox-screen-1",
+          "name": "INOX Premium",
+          "totalSeats": 40,
+          "seatLayout": { "rows": 4, "columns": 10 }
+        }
+      ]
+    }
+  ],
+
+  "movies": [
+    {
+      "movieId": "movie-rrr",
+      "title": "RRR",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg",
+      "isActive": true
+    },
+    {
+      "movieId": "movie-jawan",
+      "title": "Jawan",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/Jawan_film_poster.jpg",
+      "isActive": true
+    },
+    {
+      "movieId": "movie-leo",
+      "title": "LEO",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/24/Leo_film_poster.jpg",
+      "isActive": true
+    }
+  ],
+
+  "shows": [
+    {
+      "showId": "show-rrr-1",
+      "movieId": "movie-rrr",
+      "theatreId": "pvr-forum-mall",
+      "screenId": "pvr-screen-1",
+      "datetime": null,
+      "basePrice": 220,
+      "availableSeats": 50,
+      "isActive": true
+    },
+    {
+      "showId": "show-rrr-2",
+      "movieId": "movie-rrr",
+      "theatreId": "inox-gvk-mall",
+      "screenId": "inox-screen-1",
+      "datetime": null,
+      "basePrice": 200,
+      "availableSeats": 40,
+      "isActive": true
+    },
+    {
+      "showId": "show-jawan-1",
+      "movieId": "movie-jawan",
+      "theatreId": "pvr-forum-mall",
+      "screenId": "pvr-screen-2",
+      "datetime": null,
+      "basePrice": 250,
+      "availableSeats": 60,
+      "isActive": true
+    },
+    {
+      "showId": "show-leo-1",
+      "movieId": "movie-leo",
+      "theatreId": "inox-gvk-mall",
+      "screenId": "inox-screen-1",
+      "datetime": null,
+      "basePrice": 180,
+      "availableSeats": 40,
+      "isActive": true
+    }
+  ],
+
+  "referralCodes": [
+    {
+      "codeId": "ref-sneha-001",
+      "code": "CL-SNEHA10",
+      "ownerUid": "user-sneha",
+      "usageCount": 0,
+      "active": true
+    },
+    {
+      "codeId": "ref-rahul-001",
+      "code": "CL-RAHUL12",
+      "ownerUid": "user-rahul",
+      "usageCount": 1,
+      "active": true
+    }
+  ],
+
+  "bookings": [
+    {
+      "bookingId": "booking-rahul-1",
+      "userUid": "user-rahul",
+      "userName": "Rahul Kumar",
+      "showId": "show-rrr-1",
+      "movieTitle": "RRR",
+      "theatreName": "PVR Forum Mall",
+      "screenName": "PVR Gold Screen",
+      "seats": [
+        { "seatId": "A1", "type": "regular", "price": 220 },
+        { "seatId": "A2", "type": "regular", "price": 220 }
+      ],
+      "basePrice": 440,
+      "serviceFee": 44,
+      "totalAmount": 484,
+      "status": "pending",
+      "bookingReference": "PVR-RRR-9843"
+    }
+  ],
+
+  "admin_settings": [
+    {
+      "settingId": "global",
+      "serviceFeePercent": 10,
+      "referralPoolPercent": 50,
+      "companySharePercent": 50,
+      "referralExpiryDays": 30,
+      "referralDistribution": [25, 20, 15, 12, 10, 8, 5, 2, 2, 1]
+    }
+  ]
+}

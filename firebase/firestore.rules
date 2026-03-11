@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -----------------------
+    // Helper functions
+    // -----------------------
+    function isAuth() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isAdmin() {
+      return isAuth() &&
+             get(/databases/$(database)/documents/users/$(uid())).data.role == 'admin';
+    }
+    function isOwner() {
+      return isAuth() &&
+             get(/databases/$(database)/documents/users/$(uid())).data.role == 'owner';
+    }
+
+    // -----------------------
+    // USERS (Consolidated)
+    // -----------------------
+    match /users/{userId} {
+      // READ: Allow any logged-in user to read profiles.
+      // This is REQUIRED for the "Check Username Availability" query to work.
+      allow read: if isAuth();
+
+      // CREATE: Only allow creating a doc with your own UID
+      allow create: if isAuth() && uid() == userId;
+
+      // UPDATE: Only allow the user themselves OR an Admin to edit
+      allow update: if isAuth() && (uid() == userId || isAdmin());
+    }
+
+    // -----------------------
+    // WALLETS
+    // -----------------------
+    match /wallets/{walletId} {
+      allow read: if isAuth() && (walletId == uid() || isAdmin());
+      allow create: if isAuth() && walletId == uid(); // Initial creation
+      allow update: if false; // Only server can update balance
+    }
+
+    match /wallet_transactions/{txnId} {
+      // Users can read their own transactions
+      allow read: if isAuth() && (resource.data.walletOwner == uid() || isAdmin());
+      allow write: if false;
+    }
+
+    // -----------------------
+    // REFERRALS & MLM
+    // -----------------------
+    match /referralCodes/{codeId} {
+      allow read: if isAuth() && (resource.data.active == true || resource.data.ownerUid == uid() || isAdmin());
+      allow write: if false;
+    }
+
+    match /referrals/{referralId} {
+      // Users can see who they referred OR who referred them
+      allow read: if isAuth() && (
+        resource.data.referrerUid == uid() ||
+        resource.data.referredUid == uid() ||
+        isAdmin()
+      );
+      allow write: if false;
+    }
+
+    match /mlm_transactions/{txnId} {
+      // Users can see earnings credited TO them
+      allow read: if isAuth() && (resource.data.toUser == uid() || isAdmin());
+      allow write: if false;
+    }
+
+    // -----------------------
+    // CORE (Movies/Shows/Bookings)
+    // -----------------------
+    match /theatres/{theatreId} {
+              // FIX: Use .get('approved', false) to prevent "undefined" crashes
+              allow read: if resource.data.get('approved', false) == true ||
+                          (isAuth() && resource.data.get('ownerUid', '') == uid()) ||
+                          isAdmin();
+              allow write: if isAdmin() || (isOwner() && request.resource.data.ownerUid == uid());
+        }
+
+    match /movies/{movieId} {
+      allow read: if resource.data.isActive == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /shows/{showId} {
+      allow list: if true;
+      allow get: if (resource.data.isActive == true || isAdmin() || isOwner());
+      allow write: if isAdmin() || isOwner();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAuth() && (resource.data.userUid == uid() || isAdmin() || isOwner());
+      allow update: if isAuth() && (resource.data.userUid == uid() || isAdmin());
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAuth() && (resource.data.userUid == uid() || isAdmin());
+    }
+
+    match /admin_settings/{id} {
+      allow read: if isAuth();
+      allow write: if isAdmin();
+    }
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
